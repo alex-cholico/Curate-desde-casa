@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula Virtual: Taller Básico - Cúrate desde Casa</title>
+    <style>
+        :root {
+            --primary-color: #0c4a6e;
+            --accent-color: #0284c7;
+            --bg-page: #f8fafc;
+            --bg-active-item: #eff6ff;
+            --border-color: #e2e8f0;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --success-green: #16a34a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--text-dark);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Barra Superior Minimalista */
+        .top-course-bar {
+            height: 60px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .top-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 800;
+            font-size: 1.15rem;
+        }
+
+        .top-brand img {
+            height: 36px;
+            border-radius: 6px;
+        }
+
+        .btn-exit-course {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.45rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-exit-course:hover {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+        }
+
+        /* Contenedor Dividido Verticalmente */
+        .course-layout {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Panel Lateral Izquierdo */
+        .course-sidebar {
+            width: 350px;
+            border-right: 1px solid var(--border-color);
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 1.4rem 1.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--text-dark);
+        }
+
+        .close-sidebar-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            line-height: 1;
+        }
+
+        /* Tarjeta de Objetivo (Estilo Coursera) */
+        .goal-card {
+            margin: 0 1.2rem 1.2rem;
+            padding: 1rem 1.1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .goal-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.4rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .goal-card p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .module-section-title {
+            padding: 0.8rem 1.5rem 0.5rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            border-top: 1px solid #f1f5f9;
+        }
+
+        /* Lista de Lecciones Interactiva */
+        .lesson-list {
+            list-style: none;
+            padding: 0.4rem 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .lesson-btn {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            padding: 0.85rem 0.9rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .lesson-btn:hover {
+            background-color: #f8fafc;
+        }
+
+        .lesson-btn.active {
+            background-color: var(--bg-active-item);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .status-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background-color: var(--success-green);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .status-icon.pending {
+            background-color: #ffffff;
+            border: 2px solid #cbd5e1;
+            color: transparent;
+        }
+
+        .lesson-btn-text strong {
+            display: block;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 3px;
+            line-height: 1.3;
+        }
+
+        .lesson-btn-text span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Área Principal Derecha */
+        .course-main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem 3rem 4rem;
+            background-color: #ffffff;
+        }
+
+        .content-wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .lesson-panel {
+            display: none;
+        }
+
+        .lesson-panel.active {
+            display: block;
+            animation: fadePanel 0.2s ease-in;
+        }
+
+        @keyframes fadePanel {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Contenedor Multimedia / Documento */
+        .media-stage {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background-color: #0f172a;
+            margin-bottom: 1.5rem;
+        }
+
+        .video-aspect {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 */
+        }
+
+        .video-aspect iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .pdf-stage {
+            width: 100%;
+            height: 540px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            background-color: #f1f5f9;
+            margin-bottom: 1.5rem;
+        }
+
+        .pdf-stage iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Bienvenida HTML */
+        .welcome-article {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome-badge {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .welcome-article h1 {
+            font-size: 1.9rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .welcome-article p {
+            color: #334155;
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+            font-size: 1.02rem;
+        }
+
+        .welcome-objectives {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            margin-top: 1.5rem;
+        }
+
+        .welcome-objectives h3 {
+            font-size: 1.05rem;
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+        }
+
+        .welcome-objectives ul {
+            padding-left: 1.3rem;
+            color: #334155;
+            line-height: 1.7;
+        }
+
+        /* Título inferior y barra de herramientas estilo Coursera */
+        .lesson-footer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .lesson-footer-header h2 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .btn-save-note {
+            color: var(--accent-color);
+            background: transparent;
+            border: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .study-tools-box {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.1rem 1.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .study-tools-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.8rem;
+        }
+
+        .study-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .chip-btn {
+            background-color: #ffffff;
+            border: 1.5px solid var(--accent-color);
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.45rem 0.95rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .chip-btn:hover {
+            background-color: #eff6ff;
+        }
+
+        .feedback-row {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .feedback-row span {
+            cursor: pointer;
+        }
+
+        @media (max-width: 850px) {
+            body { height: auto; overflow: auto; }
+            .course-layout { flex-direction: column; }
+            .course-sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-color); }
+            .course-main { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra Superior -->
+    <div class="top-course-bar">
+        <a href="index.html" class="top-brand">
+            <img src="assets/img/logo.jpg" alt="Logo">
+            <span>Cúrate desde Casa</span>
+        </a>
+        <a href="mis-cursos.html" class="btn-exit-course">← Volver a Mis cursos</a>
+    </div>
+
+    <!-- Layout Dividido -->
+    <div class="course-layout">
+
+        <!-- Lateral Izquierdo -->
+        <aside class="course-sidebar">
+            <div class="sidebar-header">
+                <h2>Taller Básico: Cuidados Postquirúrgicos Esenciales</h2>
+                <a href="mis-cursos.html" class="close-sidebar-link" title="Cerrar aula">×</a>
+            </div>
+
+            <div class="goal-card">
+                <div class="goal-card-top">
+                    <span>El objetivo de hoy · 1/3 artículos</span>
+                    <span>▲</span>
+                </div>
+                <p>¡Completa hoy mismo los 3 recursos del módulo para mantener un buen ritmo!</p>
+            </div>
+
+            <div class="module-section-title">Contenido del Taller</div>
+
+            <ul class="lesson-list">
+                <li>
+                    <button type="button" class="lesson-btn active" data-target="panel-bienvenida">
+                        <span class="status-icon">✓</span>
+                        <div class="lesson-btn-text">
+                            <strong>1. Bienvenida al Taller Básico</strong>
+                            <span>Lectura · 5 min</span>
+                        </div>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="lesson-btn" data-target="panel-pdf">
+                        <span class="status-icon">✓</span>
+                        <div class="lesson-btn-text">
+                            <strong>2. Guía Visual: Higiene y Cuidado de Heridas</strong>
+                            <span>Presentación PDF · 15 min</span>
+                        </div>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="lesson-btn" data-target="panel-video">
+                        <span class="status-icon pending">•</span>
+                        <div class="lesson-btn-text">
+                            <strong>3. Demostración Práctica en el Hogar</strong>
+                            <span>Video · 9 min</span>
+                        </div>
+                    </button>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Área Principal Derecha -->
+        <main class="course-main">
+            <div class="content-wrapper">
+
+                <!-- PANEL 1: Bienvenida en HTML normal -->
+                <section id="panel-bienvenida" class="lesson-panel active">
+                    <div class="welcome-article">
+                        <span class="welcome-badge">Nivel Principiante · Módulo 1</span>
+                        <h1>Bienvenido al Taller Básico de Cuidados en Casa</h1>
+                        <p>Nos alegra acompañarte en este proceso de aprendizaje. Este taller ha sido diseñado especialmente para familiares y cuidadores que brindan atención directa tras una <strong>cesárea, apendicectomía o colecistectomía</strong>.</p>
+                        <p>A lo largo de estas sesiones aprenderás pasos claros, seguros y basados en evidencia clínica para prevenir infecciones, favorecer una adecuada cicatrización y reconocer oportunamente cualquier señal de alarma.</p>
+
+                        <div class="welcome-objectives">
+                            <h3>¿Qué lograrás en este nivel?</h3>
+                            <ul>
+                                <li>Realizar la limpieza básica y el cambio de gasas manteniendo medidas de higiene segura.</li>
+                                <li>Identificar alimentos que ayudan a la regeneración de tejidos en los primeros días postoperatorios.</li>
+                                <li>Ayudar al paciente a incorporarse y descansar sin comprometer la zona quirúrgica.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lesson-footer-header">
+                        <h2>Bienvenida al Taller Básico</h2>
+                        <button type="button" class="btn-save-note">📝 Guardar nota</button>
+                    </div>
+                </section>
+
+                <!-- PANEL 2: Presentación en PDF -->
+                <section id="panel-pdf" class="lesson-panel">
+                    <div class="pdf-stage">
+                        <iframe src="assets/docs/presentacion-basico.pdf#toolbar=0&navpanes=0" title="Presentación Taller Básico"></iframe>
+                    </div>
+
+                    <div class="lesson-footer-header">
+                        <h2>Guía Visual: Higiene y Cuidado de Heridas</h2>
+                        <button type="button" class="btn-save-note">📝 Guardar nota</button>
+                    </div>
+
+                    <div class="study-tools-box">
+                        <div class="study-tools-title">✦ Profundiza en esta presentación</div>
+                        <div class="study-chips">
+                            <button type="button" class="chip-btn">Lista de materiales de curación</button>
+                            <button type="button" class="chip-btn">Señales de alarma paso a paso</button>
+                            <button type="button" class="chip-btn">Resumen descargable</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PANEL 3: Video de YouTube estándar -->
+                <section id="panel-video" class="lesson-panel">
+                    <div class="media-stage">
+                        <div class="video-aspect">
+                            <iframe width="356" height="634" src="https://www.youtube.com/embed/e6kjs3JnR58" title="CURSO TALLER 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <div class="lesson-footer-header">
+                        <h2>Demostración Práctica: Cuidados y Movilidad Segura</h2>
+                        <button type="button" class="btn-save-note">📝 Guardar nota</button>
+                    </div>
+
+                    <div class="study-tools-box">
+                        <div class="study-tools-title">✦ Profundiza en este tema</div>
+                        <div class="study-chips">
+                            <button type="button" class="chip-btn">Quiero preguntas de práctica</button>
+                            <button type="button" class="chip-btn">Explica este tema de forma sencilla</button>
+                            <button type="button" class="chip-btn">Hazme un resumen</button>
+                            <button type="button" class="chip-btn">Dame ejemplos de la vida real</button>
+                        </div>
+                    </div>
+
+                    <div class="feedback-row">
+                        <span title="Me gusta">👍</span>
+                        <span title="No me gusta">👎</span>
+                        <span title="Reportar problema">⚑</span>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Script de Navegación Lateral -->
+    <script>
+        const lessonButtons = document.querySelectorAll('.lesson-btn');
+        const lessonPanels = document.querySelectorAll('.lesson-panel');
+        const ytIframe = document.getElementById('yt-iframe');
+
+        lessonButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                lessonButtons.forEach(b => b.classList.remove('active'));
+                lessonPanels.forEach(p => p.classList.remove('active'));
+
+                btn.classList.add('active');
+                const targetId = btn.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+
+                // Pausar el video automáticamente si cambias de lección
+                if (targetId !== 'panel-video' && ytIframe && ytIframe.contentWindow) {
+                    ytIframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cúrate desde Casa - Capacitación Postquirúrgica</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Estilos ajustados para el Hero con la nueva imagen de fondo sin overlay azul pesado */
+        .hero-section {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.5) 100%),
+                        url('assets/img/hero-bg.jpg') center/cover no-repeat;
+            padding: 4rem 2rem;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            backdrop-filter: blur(6px);
+            background: rgba(255, 255, 255, 0.92);
+            padding: 3rem 2.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(12, 74, 110, 0.15);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+            color: #1e293b;
+        }
+
+        .hero-content h1 {
+            color: #0c4a6e;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            text-shadow: none;
+        }
+
+        .hero-content p {
+            color: #334155;
+            font-size: 1.15rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header con Logo Horizontal -->
+<!-- Header con Logo Horizontal y Menú de Usuario -->
+<!-- Header con Logo Horizontal y Botón de Usuario -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">
+                <img src="assets/img/logo.jpg" alt="Cúrate desde Casa Logo">
+                <span>Cúrate desde Casa</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="talleres.html" class="btn-cta">Nuestros Talleres</a></li>
+                <li class="user-menu-wrapper">
+                    <a href="mis-cursos.html" class="user-avatar-btn" title="Mis cursos">M</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section con la imagen médica clara de fondo -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Cúrate Desde Casa</h1>
+            <p>Somos una plataforma digital de capacitación para quienes cuidan a pacientes en su recuperación tras cesáreas, apendicectomías y cirugías de vesícula biliar. Ofrecemos tres niveles de formación (básico, intermedio y avanzado) con contenidos prácticos sobre nutrición, higiene, cuidado de heridas, movilidad, descanso y apoyo emocional para garantizar un retorno seguro en el hogar.</p>
+            <a href="talleres.html" class="btn-high-contrast">Conoce nuestros talleres</a>
+        </div>
+    </section>
+
+    <!-- Sección de Enfoques e Información Plano -->
+    <section class="flat-section">
+        <div class="container">
+            <h2 class="section-title">Nuestras Áreas de Capacitación</h2>
+            <p class="section-subtitle">Brindamos herramientas prácticas y accesibles para favorecer una recuperación integral en el hogar.</p>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <div>
+                        <div class="card-tag">Atención Básica</div>
+                        <h3>Higiene y Heridas</h3>
+                        <p>Aprende el cuidado de heridas quirúrgicas y asépticas esenciales para evitar infecciones en casa.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-tag">Fisiológico</div>
+                        <h3>Nutrición y Movilidad</h3>
+                        <p>Contenidos clave sobre alimentación para la cicatrización, ergonomía segura y descanso del paciente.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-tag">Bienestar</div>
+                        <h3>Acompañamiento</h3>
+                        <p>Apoyo emocional al convaleciente, seguimiento de indicaciones y pautas para evitar la sobrecarga del cuidador.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Cúrate desde Casa. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

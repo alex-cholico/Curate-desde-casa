@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Pago - Cúrate desde Casa</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .checkout-wrapper {
+            max-width: 960px;
+            margin: 3rem auto 5rem;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .payment-card-box, .order-summary-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2.4rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06);
+        }
+
+        .payment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .payment-header h2 {
+            font-size: 1.45rem;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        /* Insignias visuales Visa & Mastercard */
+        .card-brands {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-badge {
+            height: 32px;
+            padding: 0 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .visa-text {
+            font-weight: 900;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: #1a1f71;
+            letter-spacing: 0.5px;
+        }
+
+        .mc-circles {
+            display: flex;
+            align-items: center;
+        }
+
+        .mc-circle-red {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: #eb001b;
+        }
+
+        .mc-circle-orange {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: #f79e1b;
+            margin-left: -7px;
+            opacity: 0.9;
+        }
+
+        /* Vista previa visual de tarjeta bancaria */
+        .virtual-card {
+            background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 1.6rem 1.8rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 12px 24px rgba(12, 74, 110, 0.25);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 175px;
+        }
+
+        .virtual-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-chip {
+            width: 40px;
+            height: 28px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
+            opacity: 0.9;
+        }
+
+        .virtual-card-number {
+            font-size: 1.35rem;
+            letter-spacing: 2.5px;
+            font-weight: 600;
+            margin: 1.3rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .virtual-card-bottom {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.92;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .secure-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        /* Resumen del pedido */
+        .order-summary-box h3 {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .summary-tag {
+            display: inline-block;
+            background: #e0f2fe;
+            color: var(--primary-color);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.25rem 0.7rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+        }
+
+        .summary-course-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+            border-top: 1px solid #f1f5f9;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            border-top: 2px solid #e2e8f0;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        /* Mensaje visual de pago completado */
+        .payment-success-state {
+            display: none;
+            text-align: center;
+            padding: 1.5rem 0.5rem;
+        }
+
+        .success-checkmark {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background-color: #dcfce7;
+            color: #16a34a;
+            font-size: 2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+        }
+
+        @media (max-width: 820px) {
+            .checkout-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">
+                <img src="assets/img/logo.jpg" alt="Cúrate desde Casa Logo">
+                <span>Cúrate desde Casa</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="talleres.html" class="btn-cta">Nuestros Talleres</a></li>
+                <li class="user-menu-wrapper">
+                    <a href="mis-cursos.html" class="user-avatar-btn" title="Mis cursos">M</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="checkout-wrapper">
+        <!-- Columna Izquierda: Formulario de Tarjeta -->
+        <div class="payment-card-box">
+            <div id="paymentFormSection">
+                <a href="talleres.html" class="back-link">← Cambiar taller</a>
+
+                <div class="payment-header">
+                    <h2>Método de Pago</h2>
+                    <div class="card-brands">
+                        <div class="brand-badge" title="Visa">
+                            <span class="visa-text">VISA</span>
+                        </div>
+                        <div class="brand-badge" title="Mastercard">
+                            <div class="mc-circles">
+                                <span class="mc-circle-red"></span>
+                                <span class="mc-circle-orange"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Visual Interactiva -->
+                <div class="virtual-card">
+                    <div class="virtual-card-top">
+                        <div class="card-chip"></div>
+                        <span id="cardBrandLabel" style="font-weight: 800; letter-spacing: 1px;">VISA / MASTERCARD</span>
+                    </div>
+                    <div class="virtual-card-number" id="previewNumber">•••• •••• •••• ••••</div>
+                    <div class="virtual-card-bottom">
+                        <span id="previewName">TITULAR DE LA TARJETA</span>
+                        <span id="previewExpiry">MM/AA</span>
+                    </div>
+                </div>
+
+                <form id="demoPaymentForm">
+                    <div class="form-group">
+                        <label for="cardName">Nombre en la tarjeta</label>
+                        <input type="text" id="cardName" required placeholder="Ej. Miguel Alejandro García">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cardNumber">Número de tarjeta (Visa o Mastercard)</label>
+                        <input type="text" id="cardNumber" maxlength="19" required placeholder="4532 •••• •••• 8910">
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="cardExpiry">Fecha de vencimiento</label>
+                            <input type="text" id="cardExpiry" maxlength="5" required placeholder="MM/AA">
+                        </div>
+                        <div class="form-group">
+                            <label for="cardCvv">Código de seguridad (CVV)</label>
+                            <input type="password" id="cardCvv" maxlength="4" required placeholder="XXX">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="payBtnText">Pagar Ahora</button>
+                </form>
+
+                <div class="secure-note">
+                    <span>🔒 Pago cifrado SSL de 256 bits · Transacción demostrativa</span>
+                </div>
+            </div>
+
+            <!-- Estado Visual tras confirmar el pago -->
+            <div class="payment-success-state" id="paymentSuccessSection">
+                <div class="success-checkmark">✓</div>
+                <h2 style="color: var(--primary-color); margin-bottom: 0.6rem;">¡Inscripción y Pago Confirmados!</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1.8rem;">
+                    Tu acceso al taller ha sido activado correctamente. Ya puedes ingresar a tus contenidos en línea.
+                </p>
+                <a href="mis-cursos.html" class="btn-card" style="max-width: 280px; margin: 0 auto;">Ir a Mis Cursos</a>
+            </div>
+        </div>
+
+        <!-- Columna Derecha: Resumen del Taller -->
+        <aside class="order-summary-box">
+            <h3>Resumen de Inscripción</h3>
+
+            <p class="summary-desc" id="summaryDesc">Acceso completo a lecturas clínicas, guías visuales en PDF y demostraciones en video.</p>
+
+            <div class="summary-line">
+                <span>Modalidad</span>
+                <strong>100% en línea</strong>
+            </div>
+            <div class="summary-line">
+                <span>Acceso a materiales</span>
+                <strong>Ilimitado</strong>
+
+        </aside>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Cúrate desde Casa. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Detectar si viene de taller-intermedio o taller-avanzado
+        const params = new URLSearchParams(window.location.search);
+        const taller = params.get('taller');
+
+        if (taller === 'avanzado') {
+            document.getElementById('summaryLevel').textContent = 'Nivel Avanzado';
+            document.getElementById('summaryTitle').textContent = 'Taller Avanzado: Fisiopatología, Dietoterapia y Farmacología';
+            document.getElementById('summaryDesc').textContent = 'Especializado en respuesta metabólica al trauma, micronutrientes e interacciones farmacológicas.';
+            document.getElementById('summarySubtotal').textContent = '$650.00 MXN';
+            document.getElementById('summaryTotal').textContent = '$650.00 MXN';
+            document.getElementById('payBtnText').textContent = 'Pagar $650.00 MXN';
+        } else {
+            document.getElementById('payBtnText').textContent = 'Pagar';
+        }
+
+        // Actualización visual en tiempo real de la tarjeta
+        const cardNameInput = document.getElementById('cardName');
+        const cardNumberInput = document.getElementById('cardNumber');
+        const cardExpiryInput = document.getElementById('cardExpiry');
+
+        cardNameInput.addEventListener('input', (e) => {
+            document.getElementById('previewName').textContent = e.target.value.trim() || 'TITULAR DE LA TARJETA';
+        });
+
+        cardNumberInput.addEventListener('input', (e) => {
+            let val = e.target.value.replace(/\D/g, '').substring(0, 16);
+            let formatted = val.replace(/(.{4})/g, '$1 ').trim();
+            e.target.value = formatted;
+            document.getElementById('previewNumber').textContent = formatted || '•••• •••• •••• ••••';
+
+            // Detectar visualmente Visa (4) o Mastercard (5)
+            const brandLabel = document.getElementById('cardBrandLabel');
+            if (val.startsWith('4')) {
+                brandLabel.textContent = 'VISA';
+            } else if (val.startsWith('5') || val.startsWith('2')) {
+                brandLabel.textContent = 'MASTERCARD';
+            } else {
+                brandLabel.textContent = 'VISA / MASTERCARD';
+            }
+        });
+
+        cardExpiryInput.addEventListener('input', (e) => {
+            let val = e.target.value.replace(/\D/g, '').substring(0, 4);
+            if (val.length >= 3) {
+                val = val.substring(0, 2) + '/' + val.substring(2);
+            }
+            e.target.value = val;
+            document.getElementById('previewExpiry').textContent = val || 'MM/AA';
+        });
+
+        // Simulación visual de envío del pago
+        document.getElementById('demoPaymentForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('paymentFormSection').style.display = 'none';
+            document.getElementById('paymentSuccessSection').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
